@@ -13,6 +13,6 @@ FROM eclipse-temurin:25-jre
 
 WORKDIR /app
 
-COPY --from=build /app/target/calculator2.jar app.jar
+COPY --from=build /app/target/*.jar app.jar
 
 CMD ["java", "-jar", "app.jar"]
