@@ -5,6 +5,7 @@ pipeline {
         maven 'Maven3'
     }
     environment {
+        IMAGE_NAME = 'rajesh1907/calculator2'
         IMAGE_TAG = 'latest'
     }
     stages {
@@ -33,17 +34,17 @@ pipeline {
         stage('Docker Hub Build and Push') {
             steps {
                 withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-credentials',
+                    credentialsId: 'dockerhub-credentials1',
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_TOKEN'
                 )]) {
                     bat '''
                         @echo off
-                        docker build -t %DOCKER_USER%/calculator2:%IMAGE_TAG% .
+                        docker build -t %IMAGE_NAME%:%IMAGE_TAG% .
                         if errorlevel 1 exit /b 1
                         echo %DOCKER_TOKEN%| docker login -u %DOCKER_USER% --password-stdin
                         if errorlevel 1 exit /b 1
-                        docker push %DOCKER_USER%/calculator2:%IMAGE_TAG%
+                        docker push %IMAGE_NAME%:%IMAGE_TAG%
                         if errorlevel 1 exit /b 1
                         docker logout
                     '''
